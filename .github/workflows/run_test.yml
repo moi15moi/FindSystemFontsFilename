@@ -80,6 +80,13 @@ jobs:
       with:
         path: find_system_fonts_filename_repos
 
+    # The chaquo testbed uses Gradle 8.11.1, which does not support the runner's default JDK (25)
+    - name: Set up Java
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: "21"
+
     - name: Download chaquo/python
       run: curl -O https://repo.maven.apache.org/maven2/com/chaquo/python/python/3.13.5/python-3.13.5-x86_64-linux-android.tar.gz
 
